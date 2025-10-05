@@ -1,0 +1,60 @@
+{
+  "required_api_version": "^2.0.0",
+  "name": "Fast Open",
+  "description": "Quickly searches and opens files/directories with your app of choice.",
+  "developer_name": "Aleksandr Groshev",
+  "icon": "images/icon.svg",
+  "options": {
+    "query_debounce": 0.5
+  },
+  "preferences": [
+    {
+      "id": "kw",
+      "type": "keyword",
+      "name": "Extension",
+      "default_value": "fo"
+    },
+    {
+      "id": "enter_command",
+      "type": "input",
+      "name": "on Enter command",
+      "description": "Command to use for opening files when Enter is pressed. Use  %s as a placeholder for the file path if needed.",
+      "default_value": "code %s"
+    },
+    {
+      "id": "alt_enter_command",
+      "type": "input",
+      "name": "on Alt+Enter command",
+      "description": "Command to use for opening files when Alt+Enter is pressed. Use %s as a placeholder for the file path if needed.",
+      "default_value": "xdg-open %s"
+    },
+    {
+      "id": "fd_args",
+      "type": "input",
+      "name": "fd arguments",
+      "description": "Additional arguments to pass to fd. Flag --color never and the search pattern (.) are already included.",
+      "default_value": "--type f --type d --follow --exclude .git"
+    },
+    {
+      "id": "fzf_args",
+      "type": "input",
+      "name": "fzf arguments",
+      "description": "Additional arguments to pass to fzf. Flag --filter is already included.",
+      "default_value": ""
+    },
+    {
+      "id": "base_dir",
+      "type": "input",
+      "name": "Base search directory",
+      "description": "The base directory to search for files.",
+      "default_value": "~"
+    },
+    {
+      "id": "result_limit",
+      "type": "input",
+      "name": "Result limit",
+      "description": "Number of results that should be returned. default is 15.",
+      "default_value": "15"
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+[project]
+name = "ulauncher-fast-open"
+version = "0.1"
+description = "Simple and customizable Ulauncher extension that quickly searches and opens files/directories with your app of choice."
+authors = [{ name = "Aleksandr Groshev", email = "haddystuff@gmail.com" }]
+readme = "README.md"
+keywords = ['python']
+requires-python = ">=3.12,<4.0"
+dependencies = []
+license = {text = "MIT"}
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.0.1",
+    "ruff>=0.11.0",
+    "watchfiles>=1.1.0",
+]
+
+[build-system]
+requires = ["setuptools >= 61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.uv]
+python-downloads = "automatic"
+package = false
+
+[tool.pylint]
+disable = ["missing-module-docstring",
+           "missing-function-docstring",
+           "missing-class-docstring",
+           "unused-import",
+           "line-too-long",]
+max-line-length = 110
+ignore-patterns = ["tests/*"]
+output-format = "colorized"
+
+[tool.ruff]
+line-length = 110
+fix = true
+
+[tool.ruff.lint]
+select = [
+    # FastAPI
+    "FAST",
+    # flake8-2020
+    "YTT",
+    # flake8-async
+    "ASYNC",
+    # flake8-bandit
+    "S",
+    # flake8-bugbear
+    "B",
+    # flake8-blind-except
+    "BLE",
+    # flake8-boolean-trap
+    "FBT",
+    # flake8-builtins
+    "A",
+    # flake8-comprehensions
+    "C4",
+    # flake8-commas
+    "COM",
+    # flake8-django
+    "DJ",
+    # flake8-debugger
+    "T10",
+    # flake8-simplify
+    "SIM",
+    # flake8-errmsg
+    "EM",
+    # flake8-logging
+    "LOG",
+    # flake8-pytest-style
+    "PT",
+    # flake8-raise
+    "RSE",
+    # flake8-return
+    "RET",
+    # flake8-self
+    "SLF",
+    # flake8-unused-arguments
+    "ARG",
+    # flake8-use-pathlib
+    "PTH",
+    # pep8-naming
+    "N",
+    # Pyflakes
+    "F",
+    # isort
+    "I",
+    # pydocstyle
+    "D",
+    # mccabe
+    "C90",
+    # pycodestyle
+    "E", "W",
+    # pygrep-hooks
+    "PGH",
+    # pyupgrade
+    "UP",
+    # ruff
+    "RUF",
+    # tryceratops
+    "TRY",
+    # refurb
+    "FURB",
+]
+preview = false
+fixable = ["ALL"]
+ignore = ["BLE001", "D104", "D100", "D417", "D415", "COM812", "D105", "D107", "TRY003", "N818", "S603"]
+unfixable = []
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "D"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.isort]
+split-on-trailing-comma = false
+
+[tool.ruff.format]
+# Enables includes an opt-in preview mode
+preview = false
+
+# Like Black, use double quotes for strings.
+quote-style = "double"
+
+# Like Black, indent with spaces, rather than tabs.
+indent-style = "space"
+
+# Like Black, respect magic trailing commas.
+skip-magic-trailing-comma = true
+
+# Like Black, automatically detect the appropriate line ending.
+line-ending = "auto"
+
+# Enable auto-formatting of code examples in docstrings.
+docstring-code-format = true
+
+# Set the line length limit used when formatting code snippets in docstrings.
+docstring-code-line-length = "dynamic"
+

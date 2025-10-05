@@ -1,0 +1,39 @@
+version: '3'
+
+tasks:
+
+  init:
+    desc: "uv sync and pre-commit hooks"
+    deps:
+      - link
+    cmds:
+      - echo "⚙️ Creating virtual environment using uv"
+      - uv sync
+      - echo "⚙️ Installing pre-commit hooks"
+      - uv run pre-commit install
+    silent: true
+
+  check:
+    desc: "Run checks including linting"
+    cmds:
+      - echo "🔍 Checking lock file consistency with 'pyproject.toml'"
+      - uv lock --locked
+      - echo "🔍 Run code formatting with ruff"
+      - uv run ruff format --check --diff
+      - echo "🔍 Running linting with ruff"
+      - uv run ruff check
+    silent: true
+
+  run:
+    desc: "Start the ulauncher in dev mode"
+    cmds:
+      - echo "🚀 Starting the ulauncher in dev mode"
+      - uv run watchfiles "ulauncher --dev -v" .
+    silent: true
+
+  link:
+    desc: "Create a symlink for the extension in ulauncher extensions directory"
+    cmds:
+      - echo "⚙️ Creating symlink for the extension"
+      - ln -sfn $(pwd) ~/.local/share/ulauncher/extensions/$(basename $(pwd) )
+    silent: true
