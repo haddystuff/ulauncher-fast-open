@@ -26,6 +26,8 @@ tasks:
 
   run:
     desc: "Start the ulauncher in dev mode"
+    deps:
+      - kill
     cmds:
       - echo "🚀 Starting the ulauncher in dev mode"
       - uv run watchfiles "ulauncher --dev -v" .
@@ -36,4 +38,20 @@ tasks:
     cmds:
       - echo "⚙️ Creating symlink for the extension"
       - ln -sfn $(pwd) ~/.local/share/ulauncher/extensions/$(basename $(pwd) )
+    silent: true
+
+  kill:
+    desc: "Kill all ulauncher processes"
+    cmds:
+      - echo "🛑 Killing all ulauncher processes"
+      - pkill -f ulauncher || echo "No ulauncher processes found."
+    silent: true
+
+  resume:
+    desc: "Resume ulauncher after killing it"
+    deps:
+      - kill
+    cmds:
+      - echo "🔄 Resuming ulauncher"
+      - bash -c 'ulauncher & disown'
     silent: true
