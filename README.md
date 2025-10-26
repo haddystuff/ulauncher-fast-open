@@ -16,7 +16,8 @@ This project aims to provide a simple and highly customizable alternative to an 
 
 1. Install [Ulauncher](https://ulauncher.io/).
 2. Install [fzf](https://github.com/junegunn/fzf)
-3. Install [fd](https://github.com/sharkdp/fd)
+3. Install [fd](https://github.com/sharkdp/fd)<br>
+   Note that *for Ubuntu* the binary is called `fdfind`, so don't forget to add a link to fd by executing command `ln -s $(which fdfind) ~/.local/bin/fd`
 4. Install the extension using Ulauncher extension manager:
     * Open Ulauncher preferences (Gear icon).
     * Go to Extensions tab.
