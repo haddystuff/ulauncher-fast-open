@@ -1,6 +1,6 @@
 [project]
 name = "ulauncher-fast-open"
-version = "0.1"
+version = "0.2"
 description = "Simple and customizable Ulauncher extension that quickly searches and opens files/directories with your app of choice."
 authors = [{ name = "Aleksandr Groshev", email = "haddystuff@gmail.com" }]
 readme = "README.md"
