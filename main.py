@@ -9,13 +9,13 @@ from shutil import which
 
 from ulauncher.api.client.EventListener import EventListener
 from ulauncher.api.client.Extension import Extension
+from ulauncher.api.shared.action.BaseAction import BaseAction
 from ulauncher.api.shared.action.ExtensionCustomAction import ExtensionCustomAction
 from ulauncher.api.shared.action.HideWindowAction import HideWindowAction
 from ulauncher.api.shared.action.RenderResultListAction import RenderResultListAction
 from ulauncher.api.shared.event import ItemEnterEvent, KeywordQueryEvent
 from ulauncher.api.shared.item.ExtensionResultItem import ExtensionResultItem
 from ulauncher.api.shared.item.ExtensionSmallResultItem import ExtensionSmallResultItem
-from ulauncher.internals.result import Result
 
 logger = getLogger(__name__)
 
@@ -76,7 +76,7 @@ class FastOpenExtension(Extension):
         return results
 
     @staticmethod
-    def return_error(message: str) -> list[Result]:
+    def return_error(message: str) -> BaseAction:
         """Return an error message as a single result item."""
         logger.error(message)
         return RenderResultListAction(
@@ -84,7 +84,7 @@ class FastOpenExtension(Extension):
         )
 
     @staticmethod
-    def return_message(message: str) -> list[Result]:
+    def return_message(message: str) -> BaseAction:
         """Return a message as a single result item."""
         logger.info(message)
         return RenderResultListAction([ExtensionResultItem(icon="images/icon.svg", name=message)])
@@ -108,7 +108,7 @@ class FastOpenExtension(Extension):
 class KeywordQueryEventListener(EventListener):
     """Event listener for handling keyword queries."""
 
-    def on_event(self, event, extension) -> list[Result] | bool:
+    def on_event(self, event, extension) -> BaseAction | bool:
         """Handle keyword query events by searching for files and directories."""
         query = event.get_argument()
         preferences = extension.preferences
@@ -170,7 +170,7 @@ class KeywordQueryEventListener(EventListener):
 class ItemEnterEventListener(EventListener):
     """Event listener for handling item enter events."""
 
-    def on_event(self, event, extension) -> Result | bool:
+    def on_event(self, event, extension) -> BaseAction:
         """Handle item enter events by executing the selected file or directory."""
         data = event.get_data()
         logger.debug(data)
